@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>安全检查与服务状态 | Security Check</title>
+    <style>
+        :root { --primary: #f38020; --text: #313131; --bg: #f9f9f9; }
+        body { font-family: -apple-system, system-ui, sans-serif; background: var(--bg); color: var(--text); margin: 0; display: flex; align-items: center; justify-content: center; min-height: 100vh; text-align: center; }
+        .container { background: white; width: 90%; max-width: 650px; padding: 40px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); border-top: 6px solid var(--primary); }
+        h1 { font-size: 22px; margin-bottom: 20px; }
+        p { color: #666; line-height: 1.6; }
+        
+        /* 关键组件容器样式 */
+        .cf-wrapper { margin: 30px 0; min-height: 100px; display: flex; justify-content: center; align-items: center; flex-direction: column; }
+        
+        /* 调试信息 */
+        .debug { background: #f4f4f4; padding: 15px; border-radius: 6px; font-family: monospace; font-size: 12px; text-align: left; margin-top: 30px; border-left: 3px solid #ccc; }
+        .debug-row { display: flex; justify-content: space-between; margin-bottom: 5px; border-bottom: 1px solid #eee; padding-bottom: 5px; }
+        
+        /* 隐藏空的 Token 容器 */
+        .cf-wrapper:empty { display: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>安全验证或系统通知</h1>
+        <p>为了保障网络安全，请完成以下验证或检查系统状态信息。</p>
+
+        <div class="cf-wrapper">
+            ::CAPTCHA_BOX::
+
+            ::IM_UNDER_ATTACK_BOX::
+
+            ::CLOUDFLARE_ERROR_500S_BOX::
+
+            ::CLOUDFLARE_ERROR_1000S_BOX::
+        </div>
+
+        <div id="block-message">
+            <p>如果您看到此页面且上方没有验证码，说明您的访问可能已被安全策略拦截（WAF Block / IP Ban / Rate Limit）。</p>
+        </div>
+
+        <div class="debug">
+            <div class="debug-row"><span>Ray ID</span><span>::ID::</span></div>
+            <div class="debug-row"><span>Client IP</span><span>::CLIENT_IP::</span></div>
+            <div class="debug-row"><span>Location</span><span>::GEO::</span></div>
+        </div>
+    </div>
+
+    <script>
+        // 简单的交互逻辑：如果检测到特定的 CF 组件，修改标题
+        document.addEventListener('DOMContentLoaded', function() {
+            const wrapper = document.querySelector('.cf-wrapper');
+            const h1 = document.querySelector('h1');
+            
+            if (wrapper.innerHTML.includes('cf-captcha-container')) {
+                h1.innerText = "安全挑战：请完成验证";
+            } else if (wrapper.innerHTML.includes('cf-error-details')) {
+                h1.innerText = "服务暂时不可用";
+            }
+        });
+    </script>
+</body>
+</html>

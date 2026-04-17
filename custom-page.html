@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloudflare 自定义错误页面</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            max-width: 700px;
+            width: 100%;
+            background: #ffffff;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .error-icon {
+            font-size: 80px;
+            color: #ff6b6b;
+            margin-bottom: 20px;
+        }
+        h1 {
+            font-size: 36px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .error-code {
+            font-size: 24px;
+            color: #e74c3c;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+        .error-message {
+            font-size: 18px;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        .details {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+        .details h2 {
+            font-size: 20px;
+            color: #34495e;
+            margin-bottom: 10px;
+        }
+        .details p {
+            margin-bottom: 10px;
+            color: #5d6d7e;
+        }
+        .suggestions {
+            background: #ecf0f1;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+        .suggestions h2 {
+            font-size: 20px;
+            color: #34495e;
+            margin-bottom: 10px;
+        }
+        .suggestions ul {
+            list-style: none;
+            padding: 0;
+        }
+        .suggestions li {
+            margin-bottom: 8px;
+            color: #5d6d7e;
+            position: relative;
+            padding-left: 20px;
+        }
+        .suggestions li:before {
+            content: "•";
+            color: #3498db;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-primary {
+            background: #3498db;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            background: #95a5a6;
+            color: white;
+        }
+        .btn-secondary:hover {
+            background: #7f8c8d;
+            transform: translateY(-2px);
+        }
+        .footer {
+            margin-top: 30px;
+            font-size: 14px;
+            color: #bdc3c7;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="error-icon">⚠️</div>
+        <h1>出错了</h1>
+        <div class="error-code" id="error-code">错误代码: 未知</div>
+        <div class="error-message" id="error-message">我们遇到了一个问题。请稍后再试。</div>
+
+        <div class="details">
+            <h2>错误详情</h2>
+            <p><strong>时间:</strong> <span id="error-time"></span></p>
+            <p><strong>请求ID:</strong> <span id="request-id"></span></p>
+            <p><strong>用户代理:</strong> <span id="user-agent"></span></p>
+        </div>
+
+        <div class="suggestions">
+            <h2>建议解决方案</h2>
+            <ul>
+                <li>检查您的互联网连接是否正常。</li>
+                <li>清除浏览器缓存和 Cookie。</li>
+                <li>尝试刷新页面。</li>
+                <li>如果问题持续，请联系网站管理员。</li>
+            </ul>
+        </div>
+
+        <div class="actions">
+            <a href="javascript:history.back()" class="btn btn-primary">返回上一页</a>
+            <a href="/" class="btn btn-secondary">返回首页</a>
+        </div>
+
+        <div class="footer">
+            Powered by Cloudflare | 自定义错误页面
+        </div>
+    </div>
+
+    <script>
+        // 获取错误信息（模拟或从 Cloudflare 变量获取）
+        function getErrorDetails() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const errorCode = urlParams.get('code') || '500';
+            const errorMsg = urlParams.get('msg') || '服务器内部错误';
+
+            document.getElementById('error-code').textContent = `错误代码: ${errorCode}`;
+            document.getElementById('error-message').textContent = errorMsg;
+
+            // 模拟其他详情
+            document.getElementById('error-time').textContent = new Date().toLocaleString();
+            document.getElementById('request-id').textContent = Math.random().toString(36).substr(2, 9).toUpperCase();
+            document.getElementById('user-agent').textContent = navigator.userAgent;
+        }
+
+        window.onload = getErrorDetails;
+    </script>
+</body>
+</html>

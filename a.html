@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>站点访问受阻 | Site Connection Error</title>
+    <style>
+        :root {
+            --primary-orange: #f38020;
+            --dark-gray: #313131;
+            --light-gray: #666;
+            --bg-color: #fafafa;
+        }
+        body {
+            font-family: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--dark-gray);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        .card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 600px;
+            padding: 40px;
+            box-sizing: border-box;
+            border-top: 5px solid var(--primary-orange);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-radius: 4px;
+        }
+        h1 { font-size: 24px; margin-bottom: 10px; font-weight: 600; }
+        p { line-height: 1.6; color: var(--light-gray); }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: #fff5eb;
+            color: var(--primary-orange);
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .debug-box {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f4f4f4;
+            border-radius: 4px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 13px;
+        }
+        .debug-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            border-bottom: 1px dashed #ddd;
+            padding-bottom: 8px;
+        }
+        .debug-item:last-child { border: none; margin: 0; padding: 0; }
+        .label { color: #888; }
+        
+        .actions { margin-top: 30px; }
+        .btn {
+            text-decoration: none;
+            color: #fff;
+            background: var(--primary-orange);
+            padding: 10px 24px;
+            border-radius: 4px;
+            font-weight: 500;
+            display: inline-block;
+        }
+        .btn:hover { filter: brightness(1.1); }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="status-badge">Connection Issue Detected</div>
+        <h1>抱歉，网站暂时无法访问</h1>
+        <p>我们检测到连接出现异常。这可能是由于源服务器响应超时、网络链路波动或安全规则拦截导致的。</p>
+        
+        <div class="debug-box">
+            <div class="debug-item">
+                <span class="label">Event ID</span>
+                <span>::ID::</span>
+            </div>
+            <div class="debug-item">
+                <span class="label">Client IP</span>
+                <span>::CLIENT_IP::</span>
+            </div>
+            <div class="debug-item">
+                <span class="label">Location</span>
+                <span>::GEO::</span>
+            </div>
+        </div>
+
+        <div class="actions">
+            <a href="javascript:location.reload();" class="btn">尝试重试</a>
+        </div>
+        
+        <p style="font-size: 12px; color: #999; margin-top: 40px;">
+            如果您是站点管理员，请检查 Cloudflare 仪表板中的源站状态或 WAF 日志。
+        </p>
+    </div>
+</body>
+</html>
